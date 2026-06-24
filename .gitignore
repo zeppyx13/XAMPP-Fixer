@@ -1,0 +1,21 @@
+# Python Virtual Environment (Wajib diabaikan agar tidak lambat)
+.venv/
+venv/
+ENV/
+
+# PyInstaller (Folder hasil build & file spesifikasi)
+build/
+*.spec
+
+# Cache Python (File otomatis yang dibuat sistem saat menjalankan script)
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# File Konfigurasi IDE (PyCharm / VS Code)
+.idea/
+.vscode/
+
+# File Rahasia / Environment Variables (Jika nanti pakai file .env)
+.env
