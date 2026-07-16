@@ -1,4 +1,4 @@
-# FixXampp — MySQL Repair Tool
+# FixXampp MySQL Repair Tool
 
 FixXampp adalah aplikasi sederhana untuk membantu memperbaiki masalah **MySQL XAMPP yang gagal start**, terutama kasus seperti:
 
@@ -36,30 +36,6 @@ Gunakan aplikasi ini jika MySQL di XAMPP mengalami kondisi seperti:
 - Muncul pesan **MySQL shutdown unexpectedly**.
 - Folder `data` MySQL dicurigai bermasalah.
 - Kamu biasanya memperbaiki MySQL XAMPP dengan cara copy folder `backup` dan mengembalikan database lama secara manual.
-
----
-
-## Cara Kerja Singkat
-
-Secara teknis, aplikasi ini mengikuti alur perbaikan berikut:
-
-```text
-xampp/mysql/data      -> dicadangkan
-xampp/mysql/backup    -> disalin menjadi data baru
-database lama         -> disalin kembali ke data baru
-ibdata1 lama          -> dikembalikan ke data baru
-```
-
-Folder yang tidak ikut disalin dari `data` lama:
-
-```text
-test
-phpmyadmin
-mysql
-performance_schema
-```
-
-Folder tersebut dilewati karena termasuk folder sistem bawaan MySQL/XAMPP dan berisiko menyebabkan error jika ditimpa sembarangan.
 
 ---
 
@@ -171,27 +147,9 @@ Sebelum menjalankan aplikasi, perhatikan hal berikut:
 - Pastikan storage masih cukup untuk membuat salinan data.
 - Untuk database yang sangat besar, proses copy bisa memakan waktu lebih lama.
 
----
-
-## Apakah Data Aman?
-
-Aplikasi ini dibuat untuk mengurangi risiko kesalahan manual, tetapi tetap disarankan melakukan backup tambahan sebelum menjalankan perbaikan, terutama jika database sangat penting.
-
-Minimal, salin dulu folder berikut ke lokasi lain:
-
-```text
-xampp/mysql/data
-```
-
-Contoh backup manual:
-
-```text
-D:\backup_mysql_xampp\data_backup
-```
-
----
-
 ## Batasan Aplikasi
+
+---
 
 FixXampp tidak selalu bisa memperbaiki semua jenis error MySQL.
 
@@ -254,84 +212,6 @@ maka aplikasi tidak bisa menjalankan proses perbaikan, karena folder `backup` ad
 
 ---
 
-## Alur Manual yang Diotomatisasi
-
-Aplikasi ini pada dasarnya mengotomatisasi langkah manual berikut:
-
-1. Masuk ke folder:
-
-   ```text
-   xampp/mysql
-   ```
-
-2. Copy atau rename folder:
-
-   ```text
-   data
-   ```
-
-   menjadi folder backup lama, misalnya:
-
-   ```text
-   data_old
-   ```
-
-3. Copy folder:
-
-   ```text
-   backup
-   ```
-
-   menjadi:
-
-   ```text
-   data
-   ```
-
-4. Copy semua folder database dari `data_old` ke `data`, kecuali:
-
-   ```text
-   test
-   phpmyadmin
-   mysql
-   performance_schema
-   ```
-
-5. Copy file:
-
-   ```text
-   data_old/ibdata1
-   ```
-
-   ke:
-
-   ```text
-   data/ibdata1
-   ```
-
-   dan timpa file `ibdata1` yang baru.
-
----
-
-## Saran Penggunaan
-
-Gunakan aplikasi ini sebagai alat bantu perbaikan cepat untuk XAMPP lokal, terutama pada environment development.
-
-Tidak disarankan menjalankan aplikasi ini pada server production tanpa backup penuh dan pemeriksaan manual terlebih dahulu.
-
----
-
-## Kontribusi
-
-Pull request, issue, dan saran perbaikan sangat diterima.
-
-Repository:
-
-```text
-https://github.com/zeppyx13/XAMPP-Fixer.git
-```
-
----
 
 ## Disclaimer
 
